@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحمد &amp; سارة | دعوة زفاف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf4ec;
+    --cream-deep:#f3e7d8;
+    --rose:#caa07a;
+    --rose-deep:#a9794f;
+    --ink:#4a3b2e;
+    --ink-soft:#7a6552;
+    --gold:#c79b5f;
+    --gold-bright:#e3bd83;
+    --leaf:#8a9a6f;
+    --leaf-deep:#5f7350;
+    --blush:#e9c7b9;
+    --line:rgba(167,121,79,.25);
+    --shadow: 0 20px 60px -20px rgba(74,59,46,.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.display{
+    font-family:'Aref Ruqaa', serif;
+  }
+  .eyebrow{
+    font-family:'Reem Kufi', sans-serif;
+    letter-spacing:.15em;
+    font-size:.72rem;
+    color:var(--rose-deep);
+    text-transform:uppercase;
+  }
+
+  /* ---------- background texture ---------- */
+  .bg-fixed{
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(231,196,150,.45), transparent 40%),
+      radial-gradient(circle at 85% 18%, rgba(202,160,122,.3), transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(143,154,111,.18), transparent 50%),
+      var(--cream);
+  }
+
+  /* ---------- falling petals ---------- */
+  #petal-field{position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden;}
+  .petal{
+    position:absolute; top:-5%; opacity:.85; will-change:transform;
+    animation-name:fall, sway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:infinite, infinite;
+  }
+  @keyframes fall{ to{ transform:translateY(115vh); } }
+  @keyframes sway{ 0%,100%{margin-right:0;} 50%{margin-right:40px;} }
+
+  /* ---------- corner florals ---------- */
+.corner-flower{
+    position: fixed;
+    width: 20%;
+    height: auto;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.corner-flower.br{
+    bottom: 0;
+    left: 0;
+    animation: floatFlower 8s ease-in-out infinite reverse;
+}
+
+@keyframes floatFlower{
+    0%,100%{
+        transform: translateY(0) rotate(0deg);
+    }
+    50%{
+        transform: translateY(-6px) rotate(1.5deg);
+    }
+}
+
+@media (max-width:600px){
+    .corner-flower{
+        width: 95px;
+        height: 95px;
+    }
+}
+  /* ---------- container ---------- */
+  .wrap{max-width:760px; margin:0 auto; padding:0 22px;}
+  section{position:relative; z-index:2;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(251,244,236,.7);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px;
+  }
+  .brandmark{
+    font-family:'Aref Ruqaa', serif; font-size:1.25rem; color:var(--rose-deep);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brandmark svg{width:20px; height:20px;}
+  .heart-btn{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line); background:var(--cream-deep);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:.3s;
+  }
+  .heart-btn svg{width:17px; fill:none; stroke:var(--rose-deep); stroke-width:1.8; transition:.3s;}
+  .heart-btn.liked svg{fill:var(--rose-deep);}
+  .heart-btn:hover{transform:scale(1.08);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    text-align:center;
+    padding:54px 0 30px;
+  }
+  .ring-frame{
+    position:relative; width:230px; height:230px; margin:14px auto 22px;
+  }
+  .floral-img{
+    width:100%; height:100%; object-fit:cover; border-radius:50%;
+    border:3px solid var(--cream);
+    box-shadow:0 0 0 1px var(--line), var(--shadow);
+  }
+  .ring-frame .laurel{
+    position:absolute; inset:-34px; pointer-events:none;
+  }
+  /* <------ the floral base of the hero --------> */
+  .floral-base{
+    position: absolute;
+    bottom: -80px;      /* Move below the image */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;       /* Adjust as needed */
+    height: auto;
+    z-index: 1;         /* Behind the image */
+    pointer-events: none;
+}
+  .kicker{
+    font-family:'Reem Kufi', sans-serif; font-size:.78rem; letter-spacing:.25em;
+    color:var(--rose-deep); margin-bottom:6px;
+  }
+  .couple-names{
+    font-size:2.6rem; color:var(--ink); margin:20px 0 10px; line-height:1.3;
+  }
+  .couple-names .amp{
+    color:var(--gold); font-size:1.6rem; margin:0 8px; display:inline-block;
+  }
+  .invite-line{
+    color:var(--ink-soft); font-size:1.02rem; max-width:420px; margin:0 auto 8px;
+    line-height:1.9;
+  }
+  .divider-flower{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:22px 0;
+    color:var(--gold);
+  }
+  .divider-flower .line{flex:0 0 60px; height:1px; background:linear-gradient(90deg, transparent, var(--gold)); }
+  .divider-flower .line.r{background:linear-gradient(90deg, var(--gold), transparent);}
+
+  /* ---------- countdown card ---------- */
+  .card{
+    background:#fffdfa;
+    border:1px solid var(--line);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:26px 20px;
+  }
+  .countdown-label{
+    text-align:center; font-size:1.05rem; color:var(--ink); margin-bottom:18px;
+    font-family:'Aref Ruqaa', serif;
+  }
+  .countdown{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+  }
+  .count-box{
+    text-align:center; padding:14px 4px; border-radius:16px;
+    background:linear-gradient(160deg, var(--cream-deep), #fff);
+    border:1px solid var(--line);
+    position:relative; overflow:hidden;
+  }
+  .count-num{
+    font-family:'Aref Ruqaa', serif; font-size:1.9rem; color:var(--rose-deep);
+    display:block; font-weight:700;
+  }
+  .count-unit{
+    font-size:.72rem; color:var(--ink-soft); margin-top:2px; display:block;
+  }
+  .countdown-done{
+    display:none; text-align:center; font-family:'Aref Ruqaa', serif; color:var(--rose-deep); font-size:1.3rem;
+  }
+
+  /* ---------- info row ---------- */
+  .info-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0;
+  }
+  .info-card{
+    background:#fffdfa; border:1px solid var(--line); border-radius:18px;
+    padding:20px 14px; text-align:center;
+  }
+  .info-card svg{width:26px; height:26px; stroke:var(--rose-deep); fill:none; stroke-width:1.6; margin-bottom:8px;}
+  .info-card .label{font-size:.74rem; color:var(--ink-soft); font-family:'Reem Kufi',sans-serif; letter-spacing:.06em;}
+  .info-card .value{font-size:1.02rem; color:var(--ink); margin-top:4px; font-weight:600;}
+
+  .btn{
+    display:block; width:100%; text-align:center; padding:15px 18px;
+    background:linear-gradient(135deg, var(--gold), var(--rose-deep));
+    color:#fff8ef; border:none; border-radius:16px; font-size:1rem;
+    font-family:'Reem Kufi', sans-serif; letter-spacing:.04em;
+    cursor:pointer; text-decoration:none; box-shadow:0 12px 30px -12px rgba(169,121,79,.6);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 16px 36px -12px rgba(169,121,79,.75);}
+  .btn.ghost{
+    background:transparent; border:1.5px solid var(--rose-deep); color:var(--rose-deep);
+    box-shadow:none;
+  }
+
+  /* ---------- section heading ---------- */
+  .section-head{text-align:center; margin:50px 0 24px;}
+  .section-head .eyebrow{display:block; margin-bottom:6px;}
+  .section-head h2{font-size:1.8rem; color:var(--ink); margin:0;}
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  }
+  .gallery a{display:block; border-radius:16px; overflow:hidden; aspect-ratio:1/1; box-shadow:var(--shadow);}
+  .gallery img{width:100%; height:100%; object-fit:cover; transition:transform .5s;}
+  .gallery a:hover img{transform:scale(1.08);}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative; padding-right:26px; margin-top:10px;}
+  .timeline:before{
+    content:''; position:absolute; right:7px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--gold), var(--leaf));
+  }
+  .t-item{position:relative; padding-bottom:26px;}
+  .t-item:before{
+    content:''; position:absolute; right:-26px; top:2px; width:14px; height:14px; border-radius:50%;
+    background:var(--cream); border:2.5px solid var(--gold);
+  }
+  .t-time{font-family:'Reem Kufi', sans-serif; color:var(--rose-deep); font-size:.85rem; letter-spacing:.05em;}
+  .t-title{font-size:1.05rem; font-weight:700; margin:3px 0 2px;}
+  .t-desc{color:var(--ink-soft); font-size:.9rem; line-height:1.7;}
+
+  /* ---------- map ---------- */
+  .map-card{
+    border-radius:20px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);
+    position:relative;
+  }
+  .map-card iframe{width:100%; height:260px; border:0; display:block; filter:sepia(.15) saturate(1.05);}
+  .map-overlay{
+    position:absolute; bottom:12px; left:12px; right:12px;
+    background:rgba(255,253,250,.92); border-radius:14px; padding:12px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    backdrop-filter:blur(4px);
+  }
+  .map-overlay span{font-size:.85rem; color:var(--ink); font-weight:600;}
+  .map-overlay a{font-size:.8rem; color:var(--rose-deep); text-decoration:none; font-family:'Reem Kufi',sans-serif;}
+
+  /* ---------- RSVP ---------- */
+  .rsvp-card{padding:30px 22px;}
+  .rsvp-card p.lead{
+    text-align:center; color:var(--ink-soft); margin-top:0; margin-bottom:22px; line-height:1.8;
+  }
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:.85rem; color:var(--ink-soft); margin-bottom:6px; font-family:'Reem Kufi',sans-serif;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+    background:var(--cream); font-family:'Tajawal', sans-serif; font-size:.95rem; color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--gold-bright); outline-offset:1px;}
+  .attend-toggle{display:flex; gap:10px;}
+  .attend-toggle button{
+    flex:1; padding:12px; border-radius:12px; border:1.5px solid var(--line);
+    background:var(--cream); cursor:pointer; font-family:'Tajawal'; font-weight:600; color:var(--ink-soft);
+    transition:.25s;
+  }
+  .attend-toggle button.active.yes{background:linear-gradient(135deg,#8a9a6f,#5f7350); color:#fff; border-color:transparent;}
+  .attend-toggle button.active.no{background:#c98f7c; color:#fff; border-color:transparent;}
+  .rsvp-success{
+    display:none; text-align:center; padding:10px 0;
+  }
+  .rsvp-success svg{width:54px; margin-bottom:10px;}
+  .rsvp-success h3{margin:0 0 6px; color:var(--rose-deep);}
+  .rsvp-success p{color:var(--ink-soft); margin:0;}
+
+  /* ---------- gift / wishes ---------- */
+  .wish-wrap textarea{min-height:80px; resize:vertical;}
+
+  footer{
+    text-align:center; padding:50px 0 80px; color:var(--ink-soft); font-size:.85rem;
+  }
+  footer .fdates{font-family:'Aref Ruqaa', serif; font-size:1.1rem; color:var(--rose-deep); margin-bottom:4px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:480px){
+    .couple-names{font-size:2.1rem;}
+    .count-num{font-size:1.5rem;}
+    .gallery{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal, html{animation:none !important; scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fixed"></div>
+<div id="petal-field"></div>
+
+<!-- corner floral decorations -->
+ <img src="./cornr flower.png" class="corner-flower br" id="flowerBL" alt="Flower">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="brandmark">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.8 9 2.5 5 6.5 5 9 5 11 7 12 9c1-2 3-4 5.5-4 4 0 5.7 4 4 7.5C19 16.65 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      أحمد &amp; سارة
+    </div>
+    <button class="heart-btn" id="likeBtn" aria-label="أضيفي إلى المفضلة">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.8 9 2.5 5 6.5 5 9 5 11 7 12 9c1-2 3-4 5.5-4 4 0 5.7 4 4 7.5C19 16.65 12 21 12 21Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="kicker">بكل حب وسعادة ندعوكم لمشاركتنا</div>
+    <div>
+    <div class="ring-frame">
+      <svg class="laurel" viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#8a9a6f" stroke-width="2" opacity="0.65">
+          <path d="M20,115 C20,60 60,20 115,20"/>
+          <path d="M210,115 C210,60 170,20 115,20"/>
+          <path d="M20,115 C20,170 60,210 115,210"/>
+          <path d="M210,115 C210,170 170,210 115,210"/>
+        </g>
+        <g id="leafScatter"></g>
+      </svg>
+
+      <img src="./bride and groom.jpg" class="floral-img"/>
+          <!-- Floral base -->
+    <img class="floral-base" src="./flower.png" alt="">
+    </div>
+
+     </div>
+    <h1 class="couple-names">أحمد <span class="amp">&amp;</span> سارة</h1>
+    <p class="invite-line">يسعدنا دعوتكم لنكون شهودًا على بداية حكايتنا، ومشاركتنا أجمل يوم في حياتنا بحضوركم الكريم</p>
+
+    <div class="divider-flower">
+      <span class="line"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1.5 2 1.5 4 0 6-1.5-2-1.5-4 0-6Zm0 16c1.5-2 1.5-4 0-6-1.5 2-1.5 4 0 6Zm-6-8c2 1.5 4 1.5 6 0-2-1.5-4-1.5-6 0Zm12 0c-2 1.5-4 1.5-6 0 2-1.5 4-1.5 6 0Z"/></svg>
+      <span class="line r"></span>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="reveal">
+    <div class="card">
+      <div class="countdown-label">باقٍ على موعدنا المنتظر</div>
+      <div class="countdown" id="countdown">
+        <div class="count-box"><span class="count-num" id="cd-days">--</span><span class="count-unit">يوم</span></div>
+        <div class="count-box"><span class="count-num" id="cd-hours">--</span><span class="count-unit">ساعة</span></div>
+        <div class="count-box"><span class="count-num" id="cd-mins">--</span><span class="count-unit">دقيقة</span></div>
+        <div class="count-box"><span class="count-num" id="cd-secs">--</span><span class="count-unit">ثانية</span></div>
+      </div>
+      <div class="countdown-done" id="countdownDone">اليوم هو يومنا! 💍 شكرًا لحضوركم قلوبكم معنا</div>
+    </div>
+  </section>
+
+  <!-- INFO ROW -->
+  <section class="reveal">
+    <div class="info-row">
+      <div class="info-card">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <div class="label">التاريخ</div>
+        <div class="value">25 مايو 2025</div>
+      </div>
+      <div class="info-card">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+        <div class="label">المكان</div>
+        <div class="value">قاعة بلوم – الرياض</div>
+      </div>
+    </div>
+    <a class="btn" href="#location-section">موقع القاعة</a>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">برنامج اليوم</span>
+      <h2>فعاليات حفل الزفاف</h2>
+    </div>
+    <div class="card">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-time">٦:٠٠ مساءً</div>
+          <div class="t-title">استقبال الضيوف</div>
+          <div class="t-desc">ترحيب بالحضور في حديقة القاعة مع المرطبات الخفيفة</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">٧:٣٠ مساءً</div>
+          <div class="t-title">حفل الزفة والعقد</div>
+          <div class="t-desc">دخول العروسين وتوثيق اللحظة الأجمل بحضوركم</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">٨:٣٠ مساءً</div>
+          <div class="t-title">حفل العشاء</div>
+          <div class="t-desc">مأدبة عشاء فاخرة وسهرة موسيقية مع العائلة والأحباب</div>
+        </div>
+        <div class="t-item" style="padding-bottom:0">
+          <div class="t-time">١٠:٠٠ مساءً</div>
+          <div class="t-title">قطع التورتة والرقصة الأولى</div>
+          <div class="t-desc">لحظة الاحتفال الكبرى لنبدأ حياتنا معًا</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">ذكرياتنا</span>
+      <h2>معرض الصور</h2>
+    </div>
+    <div class="gallery">
+      <a href="#"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&q=80" alt="خواتم الزفاف" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt="باقة الورد" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="العروسان" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=400&q=80" alt="حفل الزفاف" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1530023367847-a683933f4172?w=400&q=80" alt="تجهيزات الزفاف" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&q=80" alt="إكسسوارات العروس" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="reveal" id="location-section">
+    <div class="section-head">
+      <span class="eyebrow">إلى أين نذهب</span>
+      <h2>موقع الحفل</h2>
+    </div>
+    <div class="map-card">
+      <iframe src="https://maps.google.com/maps?q=Riyadh&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-overlay">
+        <span>قاعة بلوم، طريق الملك فهد، الرياض</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=Riyadh" target="_blank" rel="noopener">فتح الخرائط ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="reveal" id="rsvp">
+    <div class="section-head">
+      <span class="eyebrow">تأكيد الحضور</span>
+      <h2>سنكون سعداء برؤيتكم</h2>
+    </div>
+    <div class="card rsvp-card">
+      <p class="lead">يرجى تأكيد حضوركم قبل تاريخ <strong>10 مايو 2025</strong> حتى نتمكن من الترتيب لاستقبالكم على أفضل وجه 💌</p>
+
+      <form id="rsvpForm">
+        <div class="field">
+          <label for="name">الاسم الكامل</label>
+          <input id="name" type="text" placeholder="اكتب اسمك هنا" required>
+        </div>
+
+        <div class="field">
+          <label>هل ستحضر/ين؟</label>
+          <div class="attend-toggle">
+            <button type="button" class="opt yes" data-val="yes">نعم، بكل سرور 🎉</button>
+            <button type="button" class="opt no" data-val="no">معذرةً، لن أتمكن 🥲</button>
+          </div>
+          <input type="hidden" id="attendVal" value="">
+        </div>
+
+        <div class="field">
+          <label for="guests">عدد المرافقين</label>
+          <select id="guests">
+            <option value="0">بدون مرافقين</option>
+            <option value="1">مرافق واحد</option>
+            <option value="2">مرافقان</option>
+            <option value="3">3 مرافقين</option>
+            <option value="4">4 مرافقين أو أكثر</option>
+          </select>
+        </div>
+
+        <div class="field wish-wrap">
+          <label for="wish">رسالة أو تهنئة للعروسين (اختياري)</label>
+          <textarea id="wish" placeholder="اكتب كلمات حب وتهانيكم..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">إرسال التأكيد</button>
+      </form>
+
+      <div class="rsvp-success" id="rsvpSuccess">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a9794f" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        <h3>شكرًا لك! 💍</h3>
+        <p id="rsvpMsg">تم تسجيل ردكم بنجاح، بانتظاركم بكل سعادة.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fdates">٢٥ . ٠٥ . ٢٠٢٥</div>
+    <div>بكل الحب، أحمد &amp; سارة</div>
+  </footer>
+
+</div>
+
+<script>
+/* ---------------- Falling petals ---------------- */
+(function(){
+  const field = document.getElementById('petal-field');
+  const colors = ['#e3bd83','#caa07a','#e9c7b9','#8a9a6f'];
+  const count = window.innerWidth < 600 ? 14 : 22;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random()*10;
+    const left = Math.random()*100;
+    const dur = 9 + Math.random()*10;
+    const delay = Math.random()*-20;
+    const color = colors[i % colors.length];
+    p.style.left = left+'vw';
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.animationDuration = dur+'s, ' + (3+Math.random()*3) + 's';
+    p.style.animationDelay = delay+'s, '+ (Math.random()*2) +'s';
+    p.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%"><path fill="${color}" opacity="0.8" d="M12 21C12 21 3 13.5 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 13-9 13Z"/></svg>`;
+    field.appendChild(p);
+  }
+})();
+
+/* ---------------- Flower drawing helper ---------------- */
+function flowerSVG(cx, cy, scale, hue){
+  // hue: 'rose' | 'gold' | 'cream'
+  const palette = {
+    rose: {petal:'#caa07a', petal2:'#e9c7b9', center:'#a9794f'},
+    gold: {petal:'#e3bd83', petal2:'#f0d6a8', center:'#c79b5f'},
+    cream:{petal:'#fff8ef', petal2:'#f3e7d8', center:'#caa07a'}
+  }[hue];
+  const petals = [0,72,144,216,288].map(angle=>{
+    const rad = angle*Math.PI/180;
+    const px = cx + Math.cos(rad)*6*scale;
+    const py = cy + Math.sin(rad)*6*scale;
+    return `<ellipse cx="${px}" cy="${py}" rx="${6*scale}" ry="${9*scale}" fill="${palette.petal}" opacity="0.9" transform="rotate(${angle} ${px} ${py})"/>`;
+  }).join('');
+  return `<g>${petals}<circle cx="${cx}" cy="${cy}" r="${4*scale}" fill="${palette.center}"/></g>
+          <g opacity="0.8">
+            <path d="M${cx-2*scale},${cy+10*scale} q${4*scale},${6*scale} ${-2*scale},${12*scale}" stroke="#8a9a6f" stroke-width="${1.4*scale}" fill="none"/>
+          </g>`;
+}
+
+/* ---------------- Scattered flowers around portrait ---------------- */
+// (function(){
+//   const g = document.getElementById('leafScatter');
+//   if(!g) return;
+//   const spots = [
+//     [22,26,'rose'],[208,26,'gold'],[22,204,'gold'],[208,204,'rose'],
+//     [115,6,'cream'],[115,224,'cream']
+//   ];
+//   spots.forEach(([x,y,hue])=>{ g.innerHTML += flowerSVG(x,y,1,hue); });
+// })();
+
+/* ---------------- Corner flower clusters ---------------- */
+(function(){
+  const tl = document.getElementById('flowerTL');
+  const br = document.getElementById('flowerBR');
+  if(tl){
+    tl.innerHTML =
+      flowerSVG(95,18,1.5,'rose') +
+      flowerSVG(118,42,1,'gold') +
+      flowerSVG(70,45,0.8,'cream');
+  }
+  if(br){
+    br.innerHTML =
+      flowerSVG(65,142,1.5,'gold') +
+      flowerSVG(42,118,1,'rose') +
+      flowerSVG(90,115,0.8,'cream');
+  }
+})();
+
+/* ---------------- Countdown ---------------- */
+(function(){
+  const target = new Date('2025-05-25T18:00:00');
+  const elD = document.getElementById('cd-days');
+  const elH = document.getElementById('cd-hours');
+  const elM = document.getElementById('cd-mins');
+  const elS = document.getElementById('cd-secs');
+  const doneBox = document.getElementById('countdownDone');
+  const cdBox = document.getElementById('countdown');
+  let timer;
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    const now = new Date();
+    const diff = target - now;
+    if(diff <= 0){
+      cdBox.style.display = 'none';
+      doneBox.style.display = 'block';
+      if(timer) clearInterval(timer);
+      return;
+    }
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    elD.textContent = pad(d);
+    elH.textContent = pad(h);
+    elM.textContent = pad(m);
+    elS.textContent = pad(s);
+  }
+  tick();
+  timer = setInterval(tick, 1000);
+})();
+
+/* ---------------- Like button ---------------- */
+document.getElementById('likeBtn').addEventListener('click', function(){
+  this.classList.toggle('liked');
+});
+
+/* ---------------- Attend toggle ---------------- */
+const attendBtns = document.querySelectorAll('.attend-toggle .opt');
+const attendVal = document.getElementById('attendVal');
+attendBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    attendBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    attendVal.value = btn.dataset.val;
+  });
+});
+
+/* ---------------- RSVP submit ---------------- */
+document.getElementById('rsvpForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const val = attendVal.value;
+  const msgEl = document.getElementById('rsvpMsg');
+
+  if(!val){
+    alert('من فضلك حددي/حدد إذا كنت ستحضرين/تحضر');
+    return;
+  }
+
+  if(val === 'yes'){
+    msgEl.textContent = `شكرًا لك ${name || ''}! تم تأكيد حضورك، بانتظارك بكل سعادة في يومنا المميز 💍`;
+  } else {
+    msgEl.textContent = `شكرًا لإخبارنا ${name || ''}، سنشعر بغيابك لكننا نقدّر دعمك ومحبتك 🤍`;
+  }
+
+  this.style.display = 'none';
+  document.getElementById('rsvpSuccess').style.display = 'block';
+});
+
+/* ---------------- Scroll reveal ---------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
